@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: Commit SHA of the release to make live.
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA of a release still present on VM2 (rollback).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: release-production
+      cancel-in-progress: false
+    steps:
+      - name: Validate SHA
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::'$SHA' is not a full commit SHA"
+            exit 1
+          fi
+
+      - name: Switch the live symlink and prune old releases
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM2_HOST }}
+          username: ${{ secrets.VM2_DEPLOY_USER }}
+          key: ${{ secrets.VM2_DEPLOY_SSH_KEY }}
+          script: |
+            set -e
+            cd /var/www/pokemon-releases
+            test -d ${{ inputs.sha }} || { echo "Release ${{ inputs.sha }} not found on VM2" >&2; exit 1; }
+            touch ${{ inputs.sha }}
+            ln -sfn /var/www/pokemon-releases/${{ inputs.sha }} /var/www/pokemon-releases/current
+            ls -1dt */ | grep -v '^current' | tail -n +4 | xargs -r rm -rf --
