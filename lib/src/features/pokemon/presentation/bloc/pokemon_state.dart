@@ -4,9 +4,11 @@ import 'package:pokemon_client/src/features/pokemon/domain/pokemon.dart';
 
 class PokemonState extends Equatable {
   final List<Pokemon> pokemons;
+  final String? selectedType;
   final DelayedResult<void> loadingResult;
   const PokemonState({
     required this.pokemons,
+    this.selectedType,
     this.loadingResult = const DelayedResult.idle(),
   });
 
@@ -16,10 +18,11 @@ class PokemonState extends Equatable {
   }) {
     return PokemonState(
       pokemons: pokemons ?? this.pokemons,
+      selectedType: selectedType,
       loadingResult: loadingResult ?? this.loadingResult,
     );
   }
 
   @override
-  List<Object?> get props => [pokemons, loadingResult];
+  List<Object?> get props => [pokemons, selectedType, loadingResult];
 }

@@ -11,6 +11,44 @@ class LoadingView extends StatelessWidget {
   }
 }
 
+class EmptyView extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Pokeball.silhouette(
+              size: 96,
+              color: PokedexTheme.inkMuted.withValues(alpha: 0.35),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Aucun Pokémon trouvé',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Essayez un autre type.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.4,
+                color: PokedexTheme.inkMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ErrorView extends StatelessWidget {
   const new({super.key, required this.error, this.onRetry});
 

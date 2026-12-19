@@ -18,6 +18,16 @@ class AppPokemonRepository implements PokemonRepository {
   }
 
   @override
+  Future<List<Pokemon>> fetchPokemonsByType(String type) async {
+    try {
+      final pokemons = await _localDataSource.fetchPokemonsByType(type);
+      return pokemons;
+    } on Exception catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
   Future<Pokemon> fetchPokemonById(String pokedexId) async {
     try {
       final pokemon = await _localDataSource.fetchPokemonById(pokedexId);
