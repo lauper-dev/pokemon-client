@@ -1,4 +1,4 @@
-# 📱 Pokédex App — pokemon_client
+# Pokédex App - pokemon_client
 
 Application Flutter connectée à une API REST Node.js/MongoDB, permettant de parcourir et filtrer les Pokémon et de consulter leur fiche détaillée. Interface aux couleurs du Pokédex : coque rouge, lentille bleue et cartes colorées selon le type du Pokémon.
 
