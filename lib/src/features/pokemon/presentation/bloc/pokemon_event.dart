@@ -11,6 +11,10 @@ final class LoadPokemon extends PokemonEvent {
   const LoadPokemon();
 }
 
+final class LoadMorePokemon extends PokemonEvent {
+  const LoadMorePokemon();
+}
+
 final class FilterPokemonByType extends PokemonEvent {
   const FilterPokemonByType(this.type);
 

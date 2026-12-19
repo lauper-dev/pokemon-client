@@ -62,30 +62,91 @@ class PokemonListScreen extends StatelessWidget {
                   if (state.pokemons.isEmpty) {
                     return const EmptyView();
                   }
-                  return GridView.builder(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      18,
-                      16,
-                      MediaQuery.paddingOf(context).bottom + 24,
-                    ),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 190,
-                          mainAxisExtent: 134,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 14,
-                        ),
-                    itemCount: state.pokemons.length,
-                    itemBuilder: (context, index) =>
-                        PokemonCard(pokemon: state.pokemons[index]),
-                  );
+                  return _PokemonGrid(state: state);
                 },
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _PokemonGrid extends StatefulWidget {
+  const new({required this.state});
+
+  final PokemonState state;
+
+  @override
+  State<_PokemonGrid> createState() => _PokemonGridState();
+}
+
+class _PokemonGridState extends State<_PokemonGrid> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_loadMoreIfNeeded);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _loadMoreIfNeeded() {
+    final bloc = context.read<PokemonBloc>();
+    if (!bloc.state.hasMore || bloc.state.isLoadingMore) return;
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - 300) {
+      bloc.add(const LoadMorePokemon());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    if (state.hasMore) {
+      // Sur grand écran, la première page peut ne pas remplir la fenêtre :
+      // aucun scroll ne serait alors possible pour déclencher la suite.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _loadMoreIfNeeded();
+      });
+    }
+
+    return CustomScrollView(
+      controller: _scrollController,
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+          sliver: SliverGrid(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 190,
+              mainAxisExtent: 134,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 14,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) => PokemonCard(pokemon: state.pokemons[index]),
+              childCount: state.pokemons.length,
+            ),
+          ),
+        ),
+        if (state.hasMore)
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 20),
+              child: Center(child: PokeballLoader(size: 32)),
+            ),
+          ),
+        SliverToBoxAdapter(
+          child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 16),
+        ),
+      ],
     );
   }
 }
