@@ -9,4 +9,14 @@ class LocalPokemonRepository implements PokemonRepository {
   Future<List<Pokemon>> fetchPokemons() async {
     return testPokemon;
   }
+
+  @override
+  Future<Pokemon> fetchPokemonById(String pokedexId) async {
+    final id = int.parse(pokedexId);
+    final pokemon = testPokemon.where((p) => p.pokedexId == id).firstOrNull;
+    if (pokemon == null) {
+      throw Exception('Pokémon $pokedexId introuvable');
+    }
+    return pokemon;
+  }
 }
