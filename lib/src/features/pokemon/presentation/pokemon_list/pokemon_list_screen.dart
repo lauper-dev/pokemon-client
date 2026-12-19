@@ -62,7 +62,10 @@ class PokemonListScreen extends StatelessWidget {
                   if (state.pokemons.isEmpty) {
                     return const EmptyView();
                   }
-                  return _PokemonGrid(state: state);
+                  return _PokemonGrid(
+                    key: ValueKey(state.selectedType),
+                    state: state,
+                  );
                 },
               ),
             ),
@@ -74,7 +77,7 @@ class PokemonListScreen extends StatelessWidget {
 }
 
 class _PokemonGrid extends StatefulWidget {
-  const new({required this.state});
+  const new({super.key, required this.state});
 
   final PokemonState state;
 
@@ -111,8 +114,6 @@ class _PokemonGridState extends State<_PokemonGrid> {
   Widget build(BuildContext context) {
     final state = widget.state;
     if (state.hasMore) {
-      // Sur grand écran, la première page peut ne pas remplir la fenêtre :
-      // aucun scroll ne serait alors possible pour déclencher la suite.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _loadMoreIfNeeded();
       });

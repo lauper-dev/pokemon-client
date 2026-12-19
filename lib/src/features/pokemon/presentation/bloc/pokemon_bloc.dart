@@ -64,7 +64,6 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
     try {
       emit(state.copyWith(isLoadingMore: true));
       final pokemonPage = await _fetchPage(type, state.currentPage + 1);
-      // Le filtre a changé pendant le chargement : cette page est obsolète.
       if (state.selectedType != type) return;
       emit(
         state.copyWith(
