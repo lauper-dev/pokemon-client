@@ -11,6 +11,16 @@ final class LoadPokemon extends PokemonEvent {
   const LoadPokemon();
 }
 
+final class FilterPokemonByType extends PokemonEvent {
+  const FilterPokemonByType(this.type);
+
+  /// `null` pour afficher tous les types.
+  final String? type;
+
+  @override
+  List<Object?> get props => [type];
+}
+
 final class ClearErrorPokemon extends PokemonEvent {
   const ClearErrorPokemon();
 }
