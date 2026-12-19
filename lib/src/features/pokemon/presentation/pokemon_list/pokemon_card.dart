@@ -3,6 +3,7 @@ import 'package:pokemon_client/core/common/widgets/pokeball.dart';
 import 'package:pokemon_client/core/common/widgets/styled_type.dart';
 import 'package:pokemon_client/core/config/theme.dart';
 import 'package:pokemon_client/src/features/pokemon/domain/pokemon.dart';
+import 'package:pokemon_client/src/features/pokemon/presentation/pokemon_details/pokemon_details_screen.dart';
 
 class PokemonCard extends StatelessWidget {
   const new({super.key, required this.pokemon});
@@ -35,6 +36,13 @@ class PokemonCard extends StatelessWidget {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(22),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => PokemonDetailsScreen.withBloc(
+                  pokedexId: pokemon.pokedexId.toString(),
+                ),
+              ),
+            ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22),
               child: Stack(
