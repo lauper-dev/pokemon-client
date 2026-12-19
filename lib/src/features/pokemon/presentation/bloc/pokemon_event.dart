@@ -18,7 +18,6 @@ final class LoadMorePokemon extends PokemonEvent {
 final class FilterPokemonByType extends PokemonEvent {
   const FilterPokemonByType(this.type);
 
-  /// `null` pour afficher tous les types.
   final String? type;
 
   @override

@@ -7,6 +7,17 @@ class PokemonPage {
     required this.totalPages,
   });
 
+  factory PokemonPage.fromJson(Map<String, dynamic> json) {
+    return PokemonPage(
+      pokemons: (json['pokemons'] as List)
+          .cast<Map<String, dynamic>>()
+          .map(Pokemon.fromJson)
+          .toList(),
+      currentPage: json['currentPage'] as int,
+      totalPages: json['totalPages'] as int,
+    );
+  }
+
   final List<Pokemon> pokemons;
   final int currentPage;
   final int totalPages;

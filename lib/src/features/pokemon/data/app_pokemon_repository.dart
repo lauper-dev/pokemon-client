@@ -1,12 +1,12 @@
-import 'package:pokemon_client/src/features/pokemon/data/local/local_pokemon_repository.dart';
+import 'package:pokemon_client/src/features/pokemon/data/remote/remote_pokemon_repository.dart';
 import 'package:pokemon_client/src/features/pokemon/data/pokemon_repository.dart';
 import 'package:pokemon_client/src/features/pokemon/domain/pokemon.dart';
 import 'package:pokemon_client/src/features/pokemon/domain/pokemon_page.dart';
 
 class AppPokemonRepository implements PokemonRepository {
-  AppPokemonRepository({required this._localDataSource});
+  AppPokemonRepository({required this._remoteDataSource});
 
-  final LocalPokemonRepository _localDataSource;
+  final RemotePokemonRepository _remoteDataSource;
 
   @override
   Future<PokemonPage> fetchPokemons({
@@ -14,7 +14,7 @@ class AppPokemonRepository implements PokemonRepository {
     required int limit,
   }) async {
     try {
-      final pokemonPage = await _localDataSource.fetchPokemons(
+      final pokemonPage = await _remoteDataSource.fetchPokemons(
         page: page,
         limit: limit,
       );
@@ -31,7 +31,7 @@ class AppPokemonRepository implements PokemonRepository {
     required int limit,
   }) async {
     try {
-      final pokemonPage = await _localDataSource.fetchPokemonsByType(
+      final pokemonPage = await _remoteDataSource.fetchPokemonsByType(
         type,
         page: page,
         limit: limit,
@@ -45,7 +45,7 @@ class AppPokemonRepository implements PokemonRepository {
   @override
   Future<Pokemon> fetchPokemonById(String pokedexId) async {
     try {
-      final pokemon = await _localDataSource.fetchPokemonById(pokedexId);
+      final pokemon = await _remoteDataSource.fetchPokemonById(pokedexId);
       return pokemon;
     } on Exception catch (_) {
       rethrow;
