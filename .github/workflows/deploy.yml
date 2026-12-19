@@ -1,0 +1,32 @@
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: Commit SHA, used as the release directory name.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: build/web/
+
+      - name: Upload build to a new release directory on VM2
+        uses: burnett01/rsync-deployments@v9
+        with:
+          switches: "-avz"
+          path: "build/web/"
+          remote_path: "/var/www/pokemon-releases/${{ inputs.sha }}/"
+          remote_host: ${{ secrets.VM2_HOST }}
+          remote_user: ${{ secrets.VM2_DEPLOY_USER }}
+          remote_key: ${{ secrets.VM2_DEPLOY_SSH_KEY }}
